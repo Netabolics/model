@@ -3,7 +3,7 @@
 
 This repository illustrates the core features of our latest (stable) fully mechanistic, genome-scale ODE-based model of human cell biology.
 
-> Version: `ODEVC`-`23.65.4720`-`20260721T173726`
+> Version: `ODEVC`-`23.104.4738(FF)`-`20261130T154921`
 
 
 ## Overview
@@ -24,14 +24,14 @@ Specifically, the model incorporates the components listed in the following tabl
 | Component | Number | Class | Type/Example |
 | --------- | ------ | ----- | ---- |
 | Compartments | **9**+1 (\*)
-| | | extracellular | reservoir (e.g., blood) (\*)<br>extracellular space |
-|              |  | intracellular | cytosol<br>mitochondrion (intermembrane space)<br>mitochondrion (matrix)<br>nucleus<br>(sarco)endoplasmic reticulum<br>Golgi apparatus<br>peroxisome<br>lysosome |
-| Genes | **22,900** | | complete list in [`genes.csv`](genes.csv) |
-| Molecular Species | **64,556** (\*\*)
-| | | gene products | proteins (via mRNA)<br>&nbsp;&nbsp;*signaling proteins*<br>&nbsp;&nbsp;*transcription factors*<br>&nbsp;&nbsp;*enzymes*<br>&nbsp;&nbsp;*channels/transporters*<br>long non-coding RNAs (lncRNA)<br>micro RNAs (miRNA) |
+| | | extracellular | &bull; reservoir (e.g., blood) (\*)<br>&bull; extracellular space |
+|              |  | intracellular | &bull; cytosol<br>&bull; mitochondrion (intermembrane space)<br>&bull; mitochondrion (matrix)<br>&bull; nucleus<br>&bull; (sarco)endoplasmic reticulum<br>&bull; Golgi apparatus<br>&bull; peroxisome<br>&bull; lysosome |
+| Genes | **22,902** | | complete list in [`genes.csv`](genes.csv) |
+| Molecular Species | **103,994** (\*\*)
+| | | gene products | &bull; coding RNAs (mRNA)<br>&bull; non-coding RNAs (lncRNA, miRNA, tRNA, rRNA, snRNA, etc)<br>&bull; proteins<br>&nbsp;&nbsp;*signaling proteins*<br>&nbsp;&nbsp;*transcription factors*<br>&nbsp;&nbsp;*enzymes*<br>&nbsp;&nbsp;*channels/transporters* |
 | | | complexes | enzymatic, regulatory |
-| | | small molecules | metabolites<br>ions<br>cofactors<br>second messengers |
-| Gene-associated Reactions | **4,719,956**
+| | | small molecules | &bull; metabolites<br>&bull; ions<br>&bull; cofactors<br>&bull; second messengers |
+| Gene-associated Reactions | **4,738,251**
 | | | signal transduction | activation/inactivation (kinases, phosphatases, receptors, G-proteins) |
 | | | gene regulation | upregulation/downregulation of gene expression |
 | | | complex formation | binding, physical interactions |
@@ -51,7 +51,7 @@ The system of ODEs can be parametrized either without or with experimental OMICs
 - Knowledge-driven parametrization: self-consistent estimation based on known or derived kinetic and thermodynamic constraints. 
 - Data-driven parametrization: gradient-based optimization (e.g., Adam) and either Continuous Adjoint (CA) or Automatic Differentiation (AD) for the backward-pass.
 
-For forward-pass, we use either a parallel ensemble ODE solver (ensemble simulation) or a GPU-accelerated ODE solver (single simulation). GPU-accelerated ensemble solving is feasible depending on the available VRAM. Our theoretical non-equilibrium thermodynamics framework (an ODE-based instantiation of [GENERIC](https://en.wikipedia.org/wiki/GENERIC_formalism)-like reversible-irreversible dynamics) allows very efficient solver scalability. As an illustration, 1 hour of simulation time can be integrated in seconds on a consumer GPU using fixed time-step methods (e.g., RK4).
+For forward-pass, we use either a parallel ensemble ODE solver (ensemble simulation) or a GPU-accelerated ODE solver (single simulation). GPU-accelerated ensemble solving is feasible depending on the available VRAM. Our theoretical non-equilibrium thermodynamics framework (an ODE-based instantiation of [GENERIC](https://en.wikipedia.org/wiki/GENERIC_formalism)-like reversible-irreversible dynamics) allows very efficient solver scalability. As an illustration, 1 hour of simulation time can be integrated in seconds on a consumer GPU using fixed time-step methods.
 
 The model has been trained and benchmarked on multiple public datasets, showing improving out of distribution (OOD) generalization. The work is in progress and results are not yet published.
 
